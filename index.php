@@ -249,7 +249,7 @@ function sayfa_linki(int $hedefSayfa, array $filtreler): string
     <nav aria-label="Katalog sayfalama">
       <ul class="pagination justify-content-center">
         <li class="page-item <?= $sonuclar['sayfa'] <= 1 ? 'disabled' : '' ?>">
-          <a class="page-link" href="<?= e(sayfa_linki($sonuclar['sayfa'] - 1, $filtreler)) ?>">Önceki</a>
+          <a class="page-link" href="<?= e(sayfa_linki(max(1, $sonuclar['sayfa'] - 1), $filtreler)) ?>">Önceki</a>
         </li>
         <?php for ($p = 1; $p <= $sonuclar['toplam_sayfa']; $p++): ?>
           <li class="page-item <?= $p === $sonuclar['sayfa'] ? 'active' : '' ?>">
@@ -257,7 +257,7 @@ function sayfa_linki(int $hedefSayfa, array $filtreler): string
           </li>
         <?php endfor; ?>
         <li class="page-item <?= $sonuclar['sayfa'] >= $sonuclar['toplam_sayfa'] ? 'disabled' : '' ?>">
-          <a class="page-link" href="<?= e(sayfa_linki($sonuclar['sayfa'] + 1, $filtreler)) ?>">Sonraki</a>
+          <a class="page-link" href="<?= e(sayfa_linki(min($sonuclar['toplam_sayfa'], $sonuclar['sayfa'] + 1), $filtreler)) ?>">Sonraki</a>
         </li>
       </ul>
     </nav>

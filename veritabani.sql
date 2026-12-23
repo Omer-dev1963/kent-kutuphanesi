@@ -86,8 +86,8 @@ INSERT IGNORE INTO yazarlar (id, ad_soyad, ulke, biyografi) VALUES
 
 -- Müşteri dosyasındaki birebir örnekler (1 ve 2) + zenginleştirilmiş şehir kütüphanesi kataloğu
 INSERT IGNORE INTO kitaplar (id, baslik, yazar_id, kategori_id, isbn, yayin_yili, toplam_kopya, raf_kodu, ozet) VALUES
-(1, 'Saatleri Ayarlama Enstitüsü', 1, 1, '978-975-995-576-2', 1961, 2, 'ED-101', 'Doğu ile Batı arasında kalmış bir toplumun ironik ve derinlikli panoraması. (Müşteri dosyası örneği: 2 kopya, 1 rafta)'),
-(2, 'Bir Bilim Adamının Romanı', 2, 2, '978-975-470-011-4', 1975, 1, 'BL-204', 'Prof. Dr. Mustafa İnan''ın yaşam öyküsünü anlatan unutulmaz biyografik roman. (Müşteri dosyası örneği: 1 kopya, ayırtıldı)'),
+(1, 'Saatleri Ayarlama Enstitüsü', 1, 1, '978-975-995-576-2', 1961, 2, 'ED-101', 'Doğu ile Batı arasında kalmış bir toplumun ironik ve derinlikli panoraması.'),
+(2, 'Bir Bilim Adamının Romanı', 2, 2, '978-975-470-011-4', 1975, 1, 'BL-204', 'Prof. Dr. Mustafa İnan''ın yaşam öyküsünü anlatan unutulmaz biyografik roman.'),
 (3, 'Huzur', 1, 1, '978-975-995-577-9', 1949, 2, 'ED-102', 'İstanbul, musiki ve aşk ekseninde Cumhuriyet dönemi aydınlarının iç dünyası.'),
 (4, 'Tutunamayanlar', 2, 1, '978-975-470-011-0', 1972, 2, 'ED-108', 'Türk edebiyatının en özgün modernist başyapıtlarından biri.'),
 (5, 'Kürk Mantolu Madonna', 3, 1, '978-975-363-802-9', 1943, 3, 'ED-115', 'Raif Efendi ile Maria Puder''in Berlin''de kesişen unutulmaz hikâyesi.'),

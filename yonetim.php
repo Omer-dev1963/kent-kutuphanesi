@@ -117,21 +117,24 @@ require __DIR__ . '/includes/ust.php';
         </div>
 
         <div class="row g-2 mb-2">
-          <div class="col-5">
+          <div class="col-7">
             <label for="isbn" class="form-label small fw-semibold">ISBN</label>
             <input type="text" id="isbn" name="isbn" class="form-control form-control-sm" required value="<?= e((string) ($duzenlenenKitap['isbn'] ?? '')) ?>" placeholder="978-975-...">
           </div>
-          <div class="col-3">
-            <label for="yayin_yili" class="form-label small fw-semibold">Yıl</label>
+          <div class="col-5">
+            <label for="raf_kodu" class="form-label small fw-semibold">Raf Kodu</label>
+            <input type="text" id="raf_kodu" name="raf_kodu" class="form-control form-control-sm" required value="<?= e((string) ($duzenlenenKitap['raf_kodu'] ?? 'ED-105')) ?>">
+          </div>
+        </div>
+
+        <div class="row g-2 mb-2">
+          <div class="col-6">
+            <label for="yayin_yili" class="form-label small fw-semibold">Yayın Yılı</label>
             <input type="number" id="yayin_yili" name="yayin_yili" class="form-control form-control-sm" required min="1450" max="<?= (int) date('Y') + 1 ?>" value="<?= (int) ($duzenlenenKitap['yayin_yili'] ?? 2024) ?>">
           </div>
-          <div class="col-2">
-            <label for="toplam_kopya" class="form-label small fw-semibold">Kopya</label>
+          <div class="col-6">
+            <label for="toplam_kopya" class="form-label small fw-semibold">Toplam Kopya</label>
             <input type="number" id="toplam_kopya" name="toplam_kopya" class="form-control form-control-sm" required min="1" max="50" value="<?= (int) ($duzenlenenKitap['toplam_kopya'] ?? 1) ?>">
-          </div>
-          <div class="col-2">
-            <label for="raf_kodu" class="form-label small fw-semibold">Raf</label>
-            <input type="text" id="raf_kodu" name="raf_kodu" class="form-control form-control-sm" required value="<?= e((string) ($duzenlenenKitap['raf_kodu'] ?? 'ED-105')) ?>">
           </div>
         </div>
 
@@ -175,8 +178,17 @@ require __DIR__ . '/includes/ust.php';
                 <td class="small"><?= e($a['baslik']) ?></td>
                 <td class="small"><?= e(substr((string) $a['son_teslim_tarihi'], 0, 16)) ?></td>
                 <td>
-                  <span class="badge <?= $a['durum'] === 'aktif' ? 'text-bg-success' : ($a['durum'] === 'suresi_doldu' ? 'text-bg-secondary' : 'text-bg-primary') ?>">
-                    <?= e($a['durum']) ?>
+                  <?php
+                    $durumRozeti = match ($a['durum']) {
+                        'aktif' => ['text-bg-success', 'Aktif'],
+                        'teslim_alindi' => ['text-bg-primary', 'Teslim Alındı'],
+                        'suresi_doldu' => ['text-bg-secondary', '3 Gün Doldu (Serbest)'],
+                        'iptal' => ['text-bg-light border text-dark', 'İptal Edildi'],
+                        default => ['text-bg-light text-dark', (string) $a['durum']],
+                    };
+                  ?>
+                  <span class="badge <?= $durumRozeti[0] ?>">
+                    <?= e($durumRozeti[1]) ?>
                   </span>
                 </td>
                 <td class="text-end text-nowrap">
