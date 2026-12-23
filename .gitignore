@@ -1,0 +1,11 @@
+# Veritabani parolasi iceren gercek ayar dosyasi ASLA depoya gonderilmez
+ayarlar.php
+
+# Yerel gelistirme ve test veritabani / gecici dosyalar
+*.sqlite
+*.db
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.log
