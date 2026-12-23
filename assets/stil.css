@@ -1,0 +1,82 @@
+:root {
+  --kk-bg: #f8f5ef;
+  --kk-surface: #ffffff;
+  --kk-primary: #1b4d3e;
+  --kk-primary-dark: #13382d;
+  --kk-accent: #b45309;
+  --kk-border: #e3dccf;
+  --kk-text: #1f2926;
+  --kk-muted: #586560;
+}
+
+body {
+  background-color: var(--kk-bg);
+  color: var(--kk-text);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.navbar-kent {
+  background: var(--kk-primary);
+  border-bottom: 3px solid var(--kk-accent);
+}
+
+.hero-banner {
+  background: linear-gradient(135deg, #1b4d3e 0%, #266451 100%);
+  color: #ffffff;
+  border-radius: 16px;
+}
+
+.book-card {
+  background: var(--kk-surface);
+  border: 1px solid var(--kk-border);
+  border-radius: 14px;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(27, 77, 62, 0.08);
+}
+
+.stat-card {
+  background: var(--kk-surface);
+  border: 1px solid var(--kk-border);
+  border-radius: 12px;
+}
+
+.raf-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  background: #f1ede4;
+  color: var(--kk-text);
+  border: 1px solid var(--kk-border);
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+}
+
+.btn-kent {
+  background-color: var(--kk-primary);
+  border-color: var(--kk-primary);
+  color: #ffffff;
+}
+
+.btn-kent:hover,
+.btn-kent:focus {
+  background-color: var(--kk-primary-dark);
+  border-color: var(--kk-primary-dark);
+  color: #ffffff;
+}
+
+.footer-kent {
+  background: #ffffff;
+  border-top: 1px solid var(--kk-border);
+  color: var(--kk-muted);
+  font-size: 0.875rem;
+}
